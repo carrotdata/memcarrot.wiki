@@ -1,5 +1,5 @@
 
-## Benchmarks
+### Configuration
 
 Hardware: MacOS Studio, 64GB RAM, SSD: 1TB
 OS: Ubuntu Linux 22.04 (Parallels VM) 
@@ -35,6 +35,6 @@ See [```memtier_benchmark```](https://github.com/RedisLabs/memtier_benchmark)
 
 ![Memcached results](https://github.com/carrotdata/memcarrot/blob/main/assets/memcached.png)
 
-As you can see from these results, `Memcarrot` has a similar performance to `Memcached`: 
+As you can see from these results, `Memcarrot` (compression was on) has a similar performance to `Memcached`: 535Kops vs 539Kops.
 
 
