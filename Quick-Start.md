@@ -25,6 +25,7 @@ Memcarrot is a caching server fully compatible with the Memcached protocol, offe
 ## Requirements
 
 - Java 11+
+- JAVA_HOME set
 - Supported platforms: Linux (amd64, aarch64) + glibc 2.31+, MacOS Sonoma(x86_64, aarch64)
 
 ## Installation
@@ -102,23 +103,24 @@ By leveraging the extensive configuration options available in `carrot-cache`, y
 ################################################################################
 #
 # Server port
-#server.port=11211
+server.port=11211
 
 #
 # Server host
-#server.address=localhost
+server.address=localhost
+
 #
 # Worker pool size (default: Available CPU cores/ 2)
-#workers.pool.size=1
+workers.pool.size=1
 
 #
 # I/O buffer size (a.k.a maximum key-value size supported)
-#kv.size.max=4194304
+kv.size.max=4194304
 
 #
 # TCP Send/Receive buffer size
 #
-#tcp.buffer.size=32768
+tcp.buffer.size=32768
 ```
 
 ### Example 1 
@@ -198,4 +200,170 @@ L2.data.segment.size=67108864
 L2.storage.size.max=107374182400
 ```
 
----
+## Memcached protocol support
+
+- **Version**: text only
+- **Commands**: All data commands, as well as `quit`, `version` and `stats` without parameters
+
+## How to get `Memcarrot` metrics
+
+Command `stats` without parameters returns full list of supported metrics and their values.
+
+```bash
+
+$ echo "stats\r" | nc server port
+```
+
+Example of output for in memory cache with a logical name 'cache`:
+
+```bash
+STAT cache:type MEMORY
+STAT cache:max_memory 8589934592
+STAT cache:allocated_memory 5795990272
+STAT cache:used_memory 5783981898
+STAT cache:raw_data_size 26599511367
+STAT cache:index_size 158845696
+STAT cache:allocated_size_ratio 0.6747420728206635
+STAT cache:used_size_ratio 0.6733441140968353
+STAT cache:active_dataset_size 5558015666
+STAT cache:active_dataset_size_ratio 0.99999789999622
+STAT cache:items 9999982
+STAT cache:active_items 9999961
+STAT cache:total_puts 10000000
+STAT cache:total_inserts 9999979
+STAT cache:total_updates 21
+STAT cache:total_deletes 0
+STAT cache:total_gets 8000000
+STAT cache:total_hits 7999984
+STAT cache:is_hybrid false
+STAT cache:gets 8000000
+STAT cache:writes 10000000
+STAT cache:hit_ratio 0.999998
+STAT cache:overall_hit_ratio 0.999998
+STAT cache:total_bytes_written 26599511367
+STAT cache:avg_write_rate 362.38958313805716
+STAT cache:total_avg_write_rate 362.38958313805716
+STAT cache:bytes_written 26599511367
+STAT cache:bytes_read 21283063639
+STAT cache:total_bytes_read 21283063639
+STAT cache:avg_read_rate 289.9587309564863
+STAT cache:total_avg_read_rate 289.9587309564863
+STAT cache:gc_bytes_written 0
+STAT cache:gc_avg_write_rate 0.0
+STAT cache:gc_number_of_runs 0
+STAT cache:gc_bytes_scanned 0
+STAT cache:gc_bytes_freed 0
+STAT cache:io_avg_read_duration 0
+STAT cache:io_avg_read_size 2660
+STAT cache:compression_enabled true
+STAT cache:compression_codec ZSTD
+STAT cache:compression_level 3
+STAT cache:compression_dictionary_enabled true
+STAT cache:compression_dictionary_size 1048576
+STAT cache:compressed_size 5558027338
+STAT cache:compression_block_size 8192
+STAT cache:compression_keys_enabled true
+STAT cache:compression_ratio 4.589295378134134
+END
+```
+
+Example of output for hybrid cache (L1 - memory, L2 - disk):
+
+```bash
+STAT L1:type MEMORY
+STAT L1:max_memory 8589934592
+STAT L1:allocated_memory 2164186112
+STAT L1:used_memory 2162892112
+STAT L1:raw_data_size 8648777359
+STAT L1:index_size 50257664
+STAT L1:allocated_size_ratio 0.25194451212882996
+STAT L1:used_size_ratio 0.25188418198376894
+STAT L1:active_dataset_size 2063108602
+STAT L1:active_dataset_size_ratio 0.9999996926373742
+STAT L1:items 3253498
+STAT L1:active_items 3253532
+STAT L1:total_puts 3253584
+STAT L1:total_inserts 3253602
+STAT L1:total_updates 1
+STAT L1:total_deletes 0
+STAT L1:total_gets 0
+STAT L1:total_hits 0
+STAT L1:is_hybrid true
+STAT L1:victim_cache_name L2
+STAT L1:gets 0
+STAT L1:writes 3254265
+STAT L1:hit_ratio NaN
+STAT L1:overall_hit_ratio NaN
+STAT L1:total_bytes_written 8655058680
+STAT L1:avg_write_rate 330.17320709228517
+STAT L1:total_avg_write_rate 330.1752038192749
+STAT L1:bytes_written 8655391525
+STAT L1:bytes_read 0
+STAT L1:total_bytes_read 0
+STAT L1:avg_read_rate 0.0
+STAT L1:total_avg_read_rate 0.0
+STAT L1:gc_bytes_written 0
+STAT L1:gc_avg_write_rate 0.0
+STAT L1:gc_number_of_runs 0
+STAT L1:gc_bytes_scanned 0
+STAT L1:gc_bytes_freed 0
+STAT L1:io_avg_read_duration 0
+STAT L1:io_avg_read_size 0
+STAT L1:compression_enabled true
+STAT L1:compression_codec ZSTD
+STAT L1:compression_level 3
+STAT L1:compression_dictionary_enabled true
+STAT L1:compression_dictionary_size 1048576
+STAT L1:compressed_size 2063791528
+STAT L1:compression_block_size 8192
+STAT L1:compression_keys_enabled true
+STAT L1:compression_ratio 3.9690262574150506
+STAT L2:type DISK
+STAT L2:max_memory 80589934592
+STAT L2:allocated_memory 67379200
+STAT L2:used_memory 67379200
+STAT L2:raw_data_size 0
+STAT L2:index_size 270336
+STAT L2:allocated_size_ratio 8.360746331551012E-4
+STAT L2:used_size_ratio 8.360746331551012E-4
+STAT L2:active_dataset_size 0
+STAT L2:active_dataset_size_ratio 1.0
+STAT L2:items 0
+STAT L2:active_items 0
+STAT L2:total_puts 0
+STAT L2:total_inserts 0
+STAT L2:total_updates 0
+STAT L2:total_deletes 0
+STAT L2:total_gets 0
+STAT L2:total_hits 0
+STAT L2:is_hybrid false
+STAT L2:gets 0
+STAT L2:writes 0
+STAT L2:hit_ratio NaN
+STAT L2:overall_hit_ratio NaN
+STAT L2:total_bytes_written 0
+STAT L2:avg_write_rate 0.0
+STAT L2:total_avg_write_rate 0.0
+STAT L2:bytes_written 0
+STAT L2:bytes_read 0
+STAT L2:total_bytes_read 0
+STAT L2:avg_read_rate 0.0
+STAT L2:total_avg_read_rate 0.0
+STAT L2:gc_bytes_written 0
+STAT L2:gc_avg_write_rate 0.0
+STAT L2:gc_number_of_runs 0
+STAT L2:gc_bytes_scanned 0
+STAT L2:gc_bytes_freed 0
+STAT L2:io_avg_read_duration 0
+STAT L2:io_avg_read_size 0
+STAT L2:compression_enabled true
+STAT L2:compression_codec ZSTD
+STAT L2:compression_level 3
+STAT L2:compression_dictionary_enabled true
+STAT L2:compression_dictionary_size 1048576
+STAT L2:compressed_size 0
+STAT L2:compression_block_size 8192
+STAT L2:compression_keys_enabled true
+STAT L2:compression_ratio 0.0
+END
+```
