@@ -65,32 +65,9 @@ If your platform is not supported yet, you can build binaries from the source co
   mvn package -DskipTests
   ```
 
-## Server Configuration
+## Memcarrot configuration
 
-All server configuration parameters are contained in `conf/memcarrot.cfg`. This is the default location of this file. You can provide a custom location for the configuration file:
-
-```bash
-bin/memcarrot.sh config-full-path-name start
-```
-
-Don't forget to add this path when you run the stop command:
-
-```bash
-bin/memcarrot.sh config-full-path-name stop
-```
-
-or (if configuration file location is default)
-
-```bash
-bin/memcarrot.sh start
-```
-
-```bash
-bin/memcarrot.sh start
-```
-
-### Configuring the Server
-
+All server configuration parameters are contained in `conf/memcarrot.cfg`. This is the default location of this file.
 `Memcarrot` includes a few unique configuration options, but the majority of its supported configuration settings are inherited from its core library, `carrot-cache`. To fully understand and optimize `Memcarrot`, it’s essential to familiarize yourself with these foundational configuration options provided by `carrot-cache`. For detailed descriptions and guidance on these settings, please refer to the `carrot-cache` documentation: [Carrot-Cache Documentation](https://github.com/carrotdata/carrot-cache/wiki/Overview).
 
 By leveraging the extensive configuration options available in `carrot-cache`, you can fine-tune `Memcarrot` to meet the specific demands of your application, ensuring optimal performance, scalability, and reliability.
