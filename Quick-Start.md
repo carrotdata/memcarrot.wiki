@@ -180,7 +180,7 @@ L2.storage.size.max=107374182400
 ## Memcached protocol support
 
 - **Version**: text only
-- **Commands**: All data commands, as well as `quit`, `version` and `stats` without parameters
+- **Commands**: All data commands, as well as `quit`, `version` and `stats` without parameters, `flush_all` is not supported yet.
 
 ## How to get `Memcarrot` metrics
 
