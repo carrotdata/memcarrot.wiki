@@ -413,3 +413,15 @@ storage.size.max=16g
 ```
 
 Using an environment configuration file is especially useful when dealing with complex setups that require numerous configuration options. It helps keep your `docker run` commands cleaner and more manageable, and it ensures that your environment variables can be versioned and shared across different environments (e.g., development, staging, production).
+
+## Persistence
+
+By default, `memcarrot` does not save data to disk upon server shutdown. To enable persistence, modify the following configuration setting:
+
+```bash
+save.on.shutdown=true
+```
+
+> **Note**: In the configuration file included with the `memcarrot` installation bundle, this option is already enabled.
+
+When you shut down `memcarrot`—either by running `bin/memcarrot.sh stop` or by sending a SIGTERM (`kill pid`) signal—`memcarrot` saves all cache content and metadata to the `./data` directory. On the next startup, it will automatically load the data from the disk. If you want a fresh start, simply delete the entire `./data` directory before starting the server again.
