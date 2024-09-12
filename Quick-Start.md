@@ -43,7 +43,8 @@ Memcarrot is a caching server fully compatible with the Memcached protocol, offe
   ```bash
   ./bin/memcarrot.sh stop
   ```
-
+Log file directory is `./logs`. Log system `log4j2` configuration file - `log4j2.xml` is located in `./conf` directory. Please refer to [`log4j2`](https://logging.apache.org/log4j/2.x/index.html) documentation on how to configure the logging system.
+ 
 ## How to Build from Source
 
 If your platform is not supported yet, you can build binaries from the source code.
