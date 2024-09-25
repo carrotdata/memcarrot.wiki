@@ -74,3 +74,6 @@ Table 4. Server restart time (in seconds). Save on shutdown followed by load on 
 | Redis 7.2.5 (zlib)| 137.5 | 197 | 154.5 | 216 | 159 | 239.0 | 100.4 | 194 | 89 | 226 |
 | Speedup | 32.0 | 43.8 | 26.6 | 65.5 | 113.6 | 149.3 | 52.8 | 97.0 | 29.7 | 90.4 |
 
+Picture 3. Snapshot performance (in seconds) on logarithm scale.
+
+![Snapshot performance](https://github.com/carrotdata/memcarrot/blob/main/assets/snapshots.png)
