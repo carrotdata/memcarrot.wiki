@@ -39,4 +39,38 @@ See [```memtier_benchmark```](https://github.com/RedisLabs/memtier_benchmark)
 
 As you can see from these results, `Memcarrot` (with compression on) has a similar performance to `Memcached`: 535Kops vs 539Kops and comparable tail latencies: 0.95ms vs 0.79ms for p99.9.
 
+### Data snapshots
+
+Both **Memcarrot** and **Redis** support data snapshots, with **Memcarrot** currently offering snapshots on shutdown only, while work is ongoing for real-time snapshots similar to **Redis**'s RDB snapshots. Data snapshots are a powerful feature that opens up new possibilities for system administrators, such as cache data backups, warm server restarts (where the cache is preloaded with data), and data cloning to quickly spin up read replicas. 
+
+The most important aspect of data snapshots? Performance. The time it takes to create a snapshot and restore the cache from it is critical—speed matters. In this benchmark, we measure the performance of data snapshots in **Memcarrot** and **Redis** by evaluating the time taken to save, load, and restart servers using datasets from the [`membench`](https://www.github.com/carrotdata/membench) repository.
+
+In-memory dataset sizes for both **Memcarrot** and **Redis** are provided in Table 1. All server configurations are identical to those used in the memory and performance tests:  
+
+- **Memcarrot**: `compression.enabled=true`, `compression.level=3`, `compression.codec=ZSTD`, `save.on.shutdown=true`
+- **Redis**: Tested with default server settings, client-side compression=zlib, level=3
+
+Table 2. Snapshot save time (in seconds)
+   
+| Server | airbnb | amazon_product_reviews | arxiv | dblp | github | ohio | reddit | spotify | twitter | twitter_sentiments |
+| :---: | :---: | :---: | :---: | :---: | :--: | :---: | :---: | :---: | :---: | :---: |
+| Memcarrot 0.15 | 1.7 | 1.8 | 2.4 | 1.4 | 0.6 | 0.7 | 0.8 | 0.8 | 1.2  | 1.1 |
+| Redis 7.2.5 (zlib)| 101.5 | 143 | 115| 148 | 109 | 149 | 78 | 145 | 67 | 140 |
+| Speedup | 59.7 | 79.4 | 47.9 | 105.7 | 181.6 | 212.9 | 97.5 | 181.3 | 55.8 | 127.3 |
+
+Table 3. Snapshot load time (in seconds)
+   
+| Server | airbnb | amazon_product_reviews | arxiv | dblp | github | ohio | reddit | spotify | twitter | twitter_sentiments |
+| :---: | :---: | :---: | :---: | :---: | :--: | :---: | :---: | :---: | :---: | :---: |
+| Memcarrot 0.15 | 2.6 | 2.7 | 3.4 | 1.9 | 0.8 | 0.9 | 1.1 | 1.2 | 1.8  | 1.4 |
+| Redis 7.2.5 (zlib)| 36 | 54 | 39.5 | 68 | 50 | 90.0 | 22.4 | 49 | 22 | 86 |
+| Speedup | 13.8 | 20 | 11.6 | 35.8 | 62.5 | 100.0 | 20.4 | 40.8 | 12.2 | 61.4 |
+
+Table 4. Server restart time (in seconds). Save on shutdown followed by load on startup.
+   
+| Server | airbnb | amazon_product_reviews | arxiv | dblp | github | ohio | reddit | spotify | twitter | twitter_sentiments |
+| :---: | :---: | :---: | :---: | :---: | :--: | :---: | :---: | :---: | :---: | :---: |
+| Memcarrot 0.15 | 4.3 | 4.5 | 5.8 | 3.3 | 1.4 | 1.6 | 1.9 | 2.0 | 3.0  | 2.5 |
+| Redis 7.2.5 (zlib)| 137.5 | 197 | 154.5 | 216 | 159 | 239.0 | 100.4 | 194 | 89 | 226 |
+| Speedup | 32.0 | 43.8 | 26.6 | 65.5 | 113.6 | 149.3 | 52.8 | 97.0 | 29.7 | 90.4 |
 
