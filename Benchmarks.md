@@ -77,3 +77,5 @@ Table 4. Server restart time (in seconds). Save on shutdown followed by load on 
 Picture 3. Snapshot performance (in seconds) on logarithm scale.
 
 ![Snapshot performance](https://github.com/carrotdata/memcarrot/blob/main/assets/snapshots.png)
+
+Memcarrot outperforms Redis in snapshot operations by an astonishing 27–149x across all 10 datasets. This is why we proudly call our snapshots Ultra Fast Snapshots.
