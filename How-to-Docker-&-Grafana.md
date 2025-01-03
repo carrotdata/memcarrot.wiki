@@ -1,5 +1,3 @@
-# Memcarrot
-
 Memcarrot is a high-performance in-memory data store designed for scalability and reliability. This documentation
 provides instructions on how to deploy Memcarrot using Docker in various configurations, including standalone mode, with
 Prometheus and Grafana as external services, and combined with Prometheus and Grafana for comprehensive monitoring.
