@@ -504,3 +504,5 @@ vacuum.cleaner.interval=60
 #victim.evict.all=true
 
 ```
+
+For additional information, please refer to `Carrot-Cache` documentation [here](https://github.com/carrotdata/carrot-cache/wiki/Configuration-guide).
